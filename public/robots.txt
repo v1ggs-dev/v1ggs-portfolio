@@ -1,0 +1,8 @@
+# v1ggs.lol Portfolio
+# https://v1ggs.lol
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://v1ggs.lol/sitemap.xml

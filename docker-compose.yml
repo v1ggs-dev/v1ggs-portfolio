@@ -1,0 +1,11 @@
+version: "3.9"
+
+services:
+  v1ggs-portfolio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: v1ggs-portfolio
+    ports:
+      - "50020:80"
+    restart: unless-stopped
