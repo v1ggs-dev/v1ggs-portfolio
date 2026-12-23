@@ -17,7 +17,7 @@ Present Vignesh Bordikar as a capable, detail-oriented Electronics & Computer En
 Combines hands-on engineering (Go, React, SQLite, Docker, Cloudflare Tunnels/Access, hardware + software curiosity) with real operational credibility inside major gaming communities (Riot Games South Asia, Asterisk, VALORANT/Valcord, Global Esports) — packaged as a memorable, fast, self-hosted web experience rather than a generic student template.
 
 ## Operating Context
-Static React + Vite SPA served via Nginx inside Docker on a self-hosted server (`v1ggs.lol`). Zero backend/API required. Blog posts live as static data in `src/data/` and are bundled at build time. Visitors arrive from GitHub, X/Twitter, Discord, resumes, or direct links on desktop and mobile.
+Static React + Vite SPA served via Nginx inside Docker on a self-hosted server (`v1ggs.tech`). Zero backend/API required. Blog posts live as static data in `src/data/` and are bundled at build time. Visitors arrive from GitHub, X/Twitter, Discord, resumes, or direct links on desktop and mobile.
 
 ## Capabilities and Constraints
 - Keep both **Dark and Light** themes, each intentionally art-directed with smooth transitions and persisted preference (`localStorage` with `prefers-color-scheme` first-load fallback).
@@ -28,14 +28,14 @@ Static React + Vite SPA served via Nginx inside Docker on a self-hosted server (
 - Fix all previously audited bugs (broken spotlight, `max-width: 100%` reset, related post image resolution, Markdown rendering/XSS/semantics, stale `README.md` claims, `nginx.conf` headers/caching, `sitemap.xml`, duplicate assets).
 
 ## Brand Commitments
-- Name & handle: **Vignesh Bordikar** / **v1ggs** (`v1ggs.lol`).
+- Name & handle: **Vignesh Bordikar** / **v1ggs** (`v1ggs.tech`).
 - Contact channels: Email (`v1ggs.tech@gmail.com`), Discord (`@v1ggs`, ID `866585839407202305`), X/Twitter (`@v1ggs_`), GitHub (`github.com/v1ggs-dev`).
 - Existing assets: `src/assets/avatar.jpg` (deduplicated with `public/assets/avatar.jpg`), `src/assets/asterisk.jpg`, `src/assets/global-esports.png`.
 - Voice: Direct, grounded, technical yet approachable, zero corporate buzzword fluff.
 
 ## Evidence on Hand
 - **Experience**: Riot Games South Asia (Community Administrator — VALORANT & League of Legends), Asterisk (Community Manager — Operations), VALORANT / Valcord (Community Moderator), Global Esports (Moderator & Broadcast).
-- **Shipped Project / Post**: Hextech File Hosting — Go, React, SQLite, Docker, Cloudflare Access/Tunnels (`https://github.com/v1ggs-dev/hextech-file-hosting`, docs `https://hextech-app.v1ggs.lol`, CDN assets on `cdn.v1ggs.lol`).
+- **Shipped Project / Post**: Hextech File Hosting — Go, React, SQLite, Docker, Cloudflare Access/Tunnels (`https://github.com/v1ggs-dev/hextech-file-hosting`, docs `https://hextech-app.v1ggs.tech`, CDN assets on `cdn.v1ggs.tech`).
 - **Absences not to fabricate**: Role start/end dates, quantified team/audience metrics, additional unpublished projects/posts, resume PDF, LinkedIn URL.
 
 ## Product Principles

@@ -1,4 +1,4 @@
-# Design System — v1ggs.lol
+# Design System — v1ggs.tech
 
 **Direction:** Architectural Exhibition & Broadcast Monograph (`seed:d2464eabb4232276`, mode: `experience` / `read` on articles).
 

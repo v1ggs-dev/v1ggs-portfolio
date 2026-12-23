@@ -1,8 +1,8 @@
 export const SITE = {
   handle: 'v1ggs',
   name: 'Vignesh Bordikar',
-  domain: 'v1ggs.lol',
-  url: 'https://v1ggs.lol',
+  domain: 'v1ggs.tech',
+  url: 'https://v1ggs.tech',
   timezone: 'Asia/Kolkata',
   locationLabel: 'IN · IST',
   email: 'v1ggs.tech@gmail.com',

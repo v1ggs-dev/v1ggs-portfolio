@@ -8,7 +8,7 @@ import { useDocumentMeta } from '../lib/useDocumentMeta';
 export default function NotFound({ onOpenCommand }) {
   useDocumentMeta({
     title: 'Page Not Found',
-    description: 'The requested page could not be found on v1ggs.lol.',
+    description: 'The requested page could not be found on v1ggs.tech.',
   });
 
   return (

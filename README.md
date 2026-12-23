@@ -1,17 +1,17 @@
 <div align="center">
 
-<img src="https://v1ggs.lol/assets/avatar.jpg" width="96" alt="v1ggs" />
+<img src="https://v1ggs.tech/assets/avatar.jpg" width="96" alt="v1ggs" />
 
-# v1ggs.lol
+# v1ggs.tech
 
 **Personal portfolio &amp; technical writing for Vignesh Bordikar**
 
 [![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-7-646cff?logo=vite&logoColor=white)](https://vitejs.dev)
 [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-4-06b6d4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Live](https://img.shields.io/badge/live-v1ggs.lol-brightgreen)](https://v1ggs.lol)
+[![Live](https://img.shields.io/badge/live-v1ggs.tech-brightgreen)](https://v1ggs.tech)
 
-[**View Live →**](https://v1ggs.lol)
+[**View Live →**](https://v1ggs.tech)
 
 </div>
 
@@ -19,7 +19,7 @@
 
 ## About
 
-Source code for [v1ggs.lol](https://v1ggs.lol) — my personal portfolio and writing archive covering software engineering, self-hosted infrastructure, and esports community operations.
+Source code for [v1ggs.tech](https://v1ggs.tech) — my personal portfolio and writing archive covering software engineering, self-hosted infrastructure, and esports community operations.
 
 The site is **purely frontend** with zero backend or database. Projects and posts live as static JavaScript modules in `src/data/` and are compiled into a fast self-hosted SPA served by Nginx inside Docker.
 
@@ -120,6 +120,6 @@ Available at `http://localhost:7000`.
 
 <div align="center">
 
-[Website](https://v1ggs.lol) · [GitHub](https://github.com/v1ggs-dev) · [X / Twitter](https://x.com/v1ggs_) · [Discord](https://discord.com/users/866585839407202305)
+[Website](https://v1ggs.tech) · [GitHub](https://github.com/v1ggs-dev) · [X / Twitter](https://x.com/v1ggs_) · [Discord](https://discord.com/users/866585839407202305)
 
 </div>

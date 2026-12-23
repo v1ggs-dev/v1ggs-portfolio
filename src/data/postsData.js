@@ -16,7 +16,7 @@ Since I already had a server running, I decided to build something myself. That'
 
 Hextech is a self-hosted file hosting platform. You upload files through a dashboard, and each one gets a permanent, shareable URL. Simple as that.
 
-![system-architecture](theme:https://cdn.v1ggs.lol/sys_arch_dark1.png|https://cdn.v1ggs.lol/sys_arch_light.png)
+![system-architecture](theme:https://cdn.v1ggs.tech/sys_arch_dark1.png|https://cdn.v1ggs.tech/sys_arch_light.png)
 
 The best part is complete ownership — your files live on your server, with no third parties involved. I use it for project assets, documentation, and anything I need to share quickly.
 
@@ -35,7 +35,7 @@ The project taught me a lot about production infrastructure — proper file vali
 
 Here's what the file manager looks like:
 
-![File Manager](https://cdn.v1ggs.lol/hextech/hextech_files_dark_ui.png)
+![File Manager](https://cdn.v1ggs.tech/hextech/hextech_files_dark_ui.png)
 
 Key features:
 - Drag and drop uploads
@@ -60,10 +60,10 @@ Everything runs in a single container, making deployment straightforward on any 
 If you'd like to set this up on your own server:
 
 \`\`\`bash
-curl -fsSL https://cdn.v1ggs.lol/install.sh | bash
+curl -fsSL https://cdn.v1ggs.tech/install.sh | bash
 \`\`\`
 
-For detailed setup instructions, visit the documentation: **[hextech-app.v1ggs.lol](https://hextech-app.v1ggs.lol)**
+For detailed setup instructions, visit the documentation: **[hextech-app.v1ggs.tech](https://hextech-app.v1ggs.tech)**
 
 The source code is available on **[GitHub](https://github.com/v1ggs-dev/hextech-file-hosting)** — contributions and feedback are always welcome.
 
@@ -75,8 +75,8 @@ The source code is available on **[GitHub](https://github.com/v1ggs-dev/hextech-
                 date: "Dec 25, 2024",
                 readTime: "3 min read",
                 featured: true,
-                imageDark: "https://cdn.v1ggs.lol/hextech/hextech_banner_dark_theme.png",
-                imageLight: "https://cdn.v1ggs.lol/hextech/hextech_banner_light_theme.png"
+                imageDark: "https://cdn.v1ggs.tech/hextech/hextech_banner_dark_theme.png",
+                imageLight: "https://cdn.v1ggs.tech/hextech/hextech_banner_light_theme.png"
         }
 ];
 

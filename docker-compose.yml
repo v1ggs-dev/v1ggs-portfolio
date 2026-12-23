@@ -1,6 +1,6 @@
 services:
   v1ggs-portfolio:
-    container_name: v1ggs-portfolio
+    container_name: v1ggs.tech
     build:
       context: .
       dockerfile: Dockerfile
