@@ -1,130 +1,124 @@
 import React, { useState } from 'react';
-import { BentoCard } from './BentoGrid';
-import { Mail, MessageCircle, Twitter, ArrowUpRight, Send, Check, Copy } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
-
-const socialLinks = [
-    {
-        id: "email", // Added ID for logic
-        name: "Email",
-        value: "v1ggs.tech@gmail.com",
-        url: "mailto:v1ggs.tech@gmail.com",
-        icon: Mail,
-        color: "group-hover:text-red-400",
-        bg: "group-hover:bg-red-500/10"
-    },
-    {
-        id: "discord",
-        name: "Discord",
-        value: "@v1ggs",
-        url: "https://discord.com/users/866585839407202305",
-        icon: MessageCircle,
-        color: "group-hover:text-indigo-400",
-        bg: "group-hover:bg-indigo-500/10"
-    },
-    {
-        id: "twitter",
-        name: "Twitter",
-        value: "@v1ggs_",
-        url: "https://x.com/v1ggs_",
-        icon: Twitter,
-        color: "group-hover:text-sky-400",
-        bg: "group-hover:bg-sky-500/10"
-    }
-];
-
-const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-        opacity: 1,
-        transition: {
-            staggerChildren: 0.1,
-            delayChildren: 0.6
-        }
-    }
-};
-
-const itemVariants = {
-    hidden: { opacity: 0, scale: 0.98, filter: 'blur(3px)' },
-    show: {
-        opacity: 1,
-        scale: 1,
-        filter: 'blur(0px)',
-        transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1.0] }
-    }
-};
+import { motion } from 'framer-motion';
+import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
+import ExhibitionPlate from './ExhibitionPlate';
+import { SITE, SOCIAL_LINKS } from '../lib/constants';
+import { copyToClipboard } from '../lib/utils';
 
 export default function Contact() {
-    const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState('idle'); // 'idle' | 'copied' | 'error'
 
-    const handleCopy = (e, link) => {
-        if (link.id === 'email') {
-            e.preventDefault(); // Prevent mailto
-            navigator.clipboard.writeText(link.value);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 2000);
-        }
-    };
+  const handleCopyEmail = async () => {
+    const ok = await copyToClipboard(SITE.email);
+    setCopyState(ok ? 'copied' : 'error');
+    window.setTimeout(() => setCopyState('idle'), 2400);
+  };
 
-    return (
-        <BentoCard colSpan={3} rowSpan={1} className="relative overflow-hidden p-5">
-            <div className="relative z-10 w-full flex flex-col gap-4">
-                {/* Header */}
-                <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-xl bg-[var(--accent-glow)]/10 text-[var(--accent-glow)]">
-                        <Send size={18} />
-                    </div>
-                    <h2 className="text-lg font-bold text-[var(--text-primary)]">Get in touch</h2>
+  return (
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="scroll-mt-16"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left invitation */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6 space-y-6"
+          >
+            <h2
+              id="contact-heading"
+              className="font-display font-extrabold text-4xl sm:text-6xl tracking-[-0.035em] leading-[1.02] text-[var(--text-primary)]"
+            >
+              Let&rsquo;s build something solid.
+            </h2>
+
+            <p className="text-lg text-[var(--text-secondary)] max-w-[46ch]">
+              Open to software engineering internships, technical collaborations, and conversations about systems, self-hosting, or gaming communities.
+            </p>
+
+            {/* Primary Email Copy Control */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="group inline-flex items-center gap-3 px-5 py-3.5 bg-[var(--bg-inverse)] text-[var(--text-inverse)] font-medium text-sm hover:bg-[var(--accent)] hover:text-[var(--accent-on)] transition-colors cursor-pointer"
+              >
+                {copyState === 'copied' ? (
+                  <Check size={16} aria-hidden="true" />
+                ) : (
+                  <Copy size={16} aria-hidden="true" />
+                )}
+                <span>
+                  {copyState === 'copied'
+                    ? 'Email copied'
+                    : copyState === 'error'
+                      ? 'Copy failed — use mail link'
+                      : SITE.email}
+                </span>
+              </button>
+
+              <a
+                href={`mailto:${SITE.email}`}
+                className="inline-flex items-center gap-2 px-5 py-3.5 border border-[var(--border-strong)] text-sm font-medium text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+              >
+                <Mail size={15} aria-hidden="true" />
+                Open mail app
+              </a>
+            </div>
+
+            <span aria-live="polite" className="sr-only">
+              {copyState === 'copied' ? `Copied ${SITE.email} to clipboard` : ''}
+            </span>
+          </motion.div>
+
+          {/* Right social channels */}
+          <div className="lg:col-span-6 grid grid-cols-1 gap-4">
+            {SOCIAL_LINKS.map((link, index) => (
+              <ExhibitionPlate
+                key={link.id}
+                as="a"
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{
+                  duration: 0.35,
+                  delay: index * 0.05,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="p-5 sm:p-6 flex items-center justify-between gap-4"
+              >
+                <div className="space-y-1 min-w-0">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                    <h3 className="font-display font-bold text-lg text-[var(--text-primary)] group-hover/plate:text-[var(--accent)] transition-colors">
+                      {link.name}
+                    </h3>
+                    <span className="font-mono text-xs text-[var(--text-muted)]">
+                      {link.handle}
+                    </span>
+                  </div>
+                  <p className="text-sm text-[var(--text-secondary)]">
+                    {link.description}
+                  </p>
                 </div>
 
-                <motion.div
-                    variants={containerVariants}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true }}
-                    className="grid grid-cols-1 md:grid-cols-3 gap-3"
-                >
-                    {socialLinks.map((link, i) => {
-                        const isEmail = link.id === 'email';
-                        const isCopied = isEmail && copied;
-
-                        return (
-                            <a
-                                key={i}
-                                href={link.url}
-                                target={link.name === "Email" ? "_self" : "_blank"}
-                                rel="noopener noreferrer"
-                                onClick={(e) => handleCopy(e, link)}
-                                className="cursor-pointer"
-                            >
-                                <motion.div
-                                    variants={itemVariants}
-                                    className="group relative flex items-center justify-between p-4 rounded-xl border border-[var(--glass-border)] bg-[var(--glass-panel)] hover:border-[var(--accent-glow)] transition-all duration-300 hover:translate-y-[-2px] shadow-md"
-                                >
-                                    <div className="flex items-center gap-3">
-                                        <div className={`p-2.5 rounded-lg bg-[var(--bg-primary)]/50 text-[var(--text-secondary)] transition-colors duration-300 ${isCopied ? 'bg-green-500/10 text-green-500' : `${link.color} ${link.bg}`}`}>
-                                            {isCopied ? <Check size={22} /> : <link.icon size={22} />}
-                                        </div>
-                                        <div className="flex flex-col">
-                                            <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-tertiary)] group-hover:text-[var(--text-primary)] transition-colors">
-                                                {isCopied ? "Copied!" : link.name}
-                                            </span>
-                                            <span className="text-sm md:text-base font-bold text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors">{link.value}</span>
-                                        </div>
-                                    </div>
-
-                                    {/* Icon Changes Logic */}
-                                    {isEmail ? (
-                                        <Copy size={18} className={`text-[var(--text-tertiary)] opacity-0 group-hover:opacity-100 transition-all duration-300 ${isCopied ? 'hidden' : ''}`} />
-                                    ) : (
-                                        <ArrowUpRight size={18} className="text-[var(--text-tertiary)] opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300" />
-                                    )}
-                                </motion.div>
-                            </a>
-                        )
-                    })}
-                </motion.div>
-            </div>
-        </BentoCard>
-    );
+                <ArrowUpRight
+                  size={18}
+                  aria-hidden="true"
+                  className="shrink-0 text-[var(--text-muted)] group-hover/plate:text-[var(--accent)] transition-all duration-200 group-hover/plate:translate-x-0.5 group-hover/plate:-translate-y-0.5"
+                />
+              </ExhibitionPlate>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

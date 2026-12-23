@@ -1,15 +1,14 @@
 <div align="center">
 
-<img src="https://v1ggs.lol/assets/avatar.jpg" width="96" style="border-radius: 50%;" alt="v1ggs" />
+<img src="https://v1ggs.lol/assets/avatar.jpg" width="96" alt="v1ggs" />
 
 # v1ggs.lol
 
-**Personal portfolio & blog for Vignesh Bordikar**
+**Personal portfolio &amp; technical writing for Vignesh Bordikar**
 
 [![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-7-646cff?logo=vite&logoColor=white)](https://vitejs.dev)
 [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-4-06b6d4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![JavaScript](https://img.shields.io/badge/JavaScript-90%25-f7df1e?logo=javascript&logoColor=black)](https://github.com/v1ggs-dev/v1ggs-portfolio/search?l=javascript)
 [![Live](https://img.shields.io/badge/live-v1ggs.lol-brightgreen)](https://v1ggs.lol)
 
 [**View Live →**](https://v1ggs.lol)
@@ -18,184 +17,109 @@
 
 ---
 
-## Table of Contents
-
-- [About](#about)
-- [Screenshots](#screenshots)
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [Usage](#usage)
-
----
-
 ## About
 
-This is the source code for my personal website at [v1ggs.lol](https://v1ggs.lol). It serves as my portfolio and blog where I write about projects, tech explorations, and things I find interesting.
+Source code for [v1ggs.lol](https://v1ggs.lol) — my personal portfolio and writing archive covering software engineering, self-hosted infrastructure, and esports community operations.
 
-The site is **purely frontend** — there is no backend, no API, and no database. Blog posts are stored as static JavaScript data files in `src/data/` and bundled at build time, keeping the whole thing fast and self-contained. It's deployed as a compiled SPA served through Nginx inside Docker.
-
----
-
-## Screenshots
-
-### Home
-
-![Homepage](https://cdn.v1ggs.lol/assets/home_preview.png)
-
-### Blog
-
-![Blog Posts](https://cdn.v1ggs.lol/assets/blogs_preview.png)
-
-### Post View
-
-![Post View](https://cdn.v1ggs.lol/assets/post_preview.png)
-
-### Dark & Light Themes
-
-| Dark | Light |
-|------|-------|
-| ![Dark Theme](https://cdn.v1ggs.lol/assets/dark_preview.png) | ![Light Theme](https://cdn.v1ggs.lol/assets/light_preview.png) |
-
----
+The site is **purely frontend** with zero backend or database. Projects and posts live as static JavaScript modules in `src/data/` and are compiled into a fast self-hosted SPA served by Nginx inside Docker.
 
 ## Features
 
-### Layout & Design
-
-- **Bento Grid** — Card-based home layout for presenting content sections at a glance
-- **Command Palette** — Press `Ctrl/Cmd + K` to jump between pages without reaching for the mouse
-
-### Blog
-
-- Built-in blog with a custom Markdown renderer and syntax highlighting
-- Posts live as static JS files in `src/data/` — no CMS, no external API, nothing to go down
-
-### Theming
-
-- Dark and light modes with smooth transitions between them
-- Detects the user's OS-level theme preference on first load
-
-### Animations
-
-- Page-level transitions powered by Framer Motion
-
-### SEO
-
-- JSON-LD structured data (`schema.org/Person`) embedded directly in `index.html`
-- Full Open Graph and Twitter Card meta tags
-- Canonical URL, `robots: index, follow`, and a theme-color set to match the dark palette
-
----
+- **Architectural Exhibition Design** — Dual art-directed Dark (*Obsidian Gallery*) and Light (*Limestone Monograph*) themes with View Transition circular wipe and `prefers-color-scheme` first-load detection (persisted in `localStorage`).
+- **Interactive Signal Grid & Exhibition Plates** — Pointer-reactive canvas coordinate grid, working radial light sweep (`useMotionTemplate`), corner-bracket focus lock-on, and full `prefers-reduced-motion` support.
+- **Selected Work Showcase** — Featured plate for Hextech File Hosting with live Overview / File Manager / Architecture preview switching and an extensible `projectsData.js` registry.
+- **Command Palette (`Ctrl/Cmd + K`)** — Keyboard-first launcher for navigating sections, projects, posts, toggling theme, copying email, and opening social profiles.
+- **Safe Markdown Blog Engine** — Powered by `react-markdown`, `remark-gfm`, `rehype-sanitize`, and `prism-react-renderer` syntax highlighting with copyable code blocks, theme-aware images, sticky Table of Contents, and Web Share / clipboard feedback.
+- **Hardened Static Delivery** — Nginx security headers, scoped asset caching, gzip compression, dynamic per-route metadata, and a custom 404 recovery page.
 
 ## Tech Stack
 
-This is a **frontend-only** project. There is no server-side rendering, no backend, and no database.
-
-| | Technology | Version |
-|---|---|---|
-| ⚛️ | React | 19 |
-| ⚡ | Vite | 7 |
-| 🎨 | TailwindCSS | 4 |
-| 🎬 | Framer Motion | 12 |
-| 🧭 | React Router DOM | 7 |
-| 🔣 | Lucide React | 0.561 |
-| 🔤 | Outfit (Google Fonts) | — |
-| 🐳 | Docker + Nginx | alpine |
-
-`clsx` and `tailwind-merge` handle conditional class composition throughout the components.
-
----
+| Layer | Technology |
+|---|---|
+| UI / Runtime | React 19, Vite 7 |
+| Styling | Tailwind CSS 4 (`@tailwindcss/postcss`), `clsx`, `tailwind-merge` |
+| Motion & Icons | Framer Motion 12, Lucide React |
+| Routing | React Router DOM 7 |
+| Markdown & Highlighting | `react-markdown`, `remark-gfm`, `rehype-sanitize`, `prism-react-renderer` |
+| Typography | Archivo (display), Schibsted Grotesk (body), JetBrains Mono (code/data) |
+| Deployment | Docker (`node:20-alpine` → `nginx:alpine`) |
 
 ## Project Structure
 
-```
+```text
 v1ggs-portfolio/
-├── public/                  # Static assets served verbatim (favicon, etc.)
+├── public/
+│   ├── assets/avatar.jpg        # Single-source avatar & OG/favicon image
+│   ├── robots.txt
+│   └── sitemap.xml
 ├── src/
-│   ├── assets/              # Images and static files used in components
-│   ├── components/          # UI components — Hero, BentoGrid, CommandPalette, etc.
-│   ├── context/             # ThemeContext — dark/light mode state and toggle
-│   ├── data/                # Blog post content as static JS files
-│   └── pages/               # Route-level pages
-│       ├── Home.jsx         # Landing page with bento grid layout
-│       ├── AllPosts.jsx     # Blog post listing
-│       └── PostView.jsx     # Individual post renderer
-├── index.html               # Vite HTML entry point; contains all SEO meta tags
-├── vite.config.js
-├── tailwind.config.js
-├── postcss.config.js
-├── eslint.config.js
-├── Dockerfile               # Multi-stage: Node 20-alpine (build) → nginx:alpine (serve)
-├── docker-compose.yml       # Maps host :50020 → container :80, restart: unless-stopped
-├── nginx.conf               # SPA fallback routing, gzip, 1-year cache on static assets
-└── package.json
+│   ├── assets/                  # Bundled org logos (Asterisk, Global Esports)
+│   ├── components/
+│   │   ├── CommandPalette.jsx   # Global Ctrl/Cmd+K quick launcher
+│   │   ├── Contact.jsx          # Closing contact band + accessible copy control
+│   │   ├── ErrorBoundary.jsx    # Runtime error recovery screen
+│   │   ├── ExhibitionPlate.jsx  # Spotlight & corner-bracket container
+│   │   ├── Experience.jsx       # Horizontal role ledger
+│   │   ├── Footer.jsx           # Site footer & live IST clock
+│   │   ├── Hero.jsx             # Interactive headline, portrait plate & SignalGrid
+│   │   ├── Layout.jsx           # Skip link, scroll hairline, Navbar, Footer
+│   │   ├── MarkdownRenderer.jsx # Sanitized GFM + Prism syntax highlighting
+│   │   ├── Navbar.jsx           # Sticky nav, search trigger, theme toggle
+│   │   ├── PostsTile.jsx        # Featured writing rows on Home
+│   │   ├── Projects.jsx         # Selected Work showcase + interactive preview
+│   │   └── SignalGrid.jsx       # Canvas coordinate grid
+│   ├── context/ThemeContext.jsx # Dark/light state, OS detection, View Transition
+│   ├── data/
+│   │   ├── postsData.js         # Static blog posts & helpers
+│   │   └── projectsData.js      # Extensible shipped projects registry
+│   ├── lib/                     # Shared constants, utils & useDocumentMeta
+│   └── pages/
+│       ├── Home.jsx
+│       ├── AllPosts.jsx
+│       ├── PostView.jsx
+│       └── NotFound.jsx
+├── index.html                   # Entry HTML, theme-init script, SEO & fonts
+├── nginx.conf                   # SPA routing, security headers, caching, gzip
+├── Dockerfile
+└── docker-compose.yml
 ```
-
-> **Note on `index.html`:** It lives at the repo root, not inside `public/`. This is standard for Vite — it's the HTML entry point that Vite processes at build time and where `/src/main.jsx` is loaded. Don't move it into `public/`.
-
----
 
 ## Getting Started
 
-### Prerequisites
-
-- Node.js 20+
-- npm
-
-### Local dev server
+### Local Development
 
 ```bash
-git clone https://github.com/v1ggs-dev/v1ggs-portfolio.git
-cd v1ggs-portfolio
 npm install
 npm run dev
 ```
 
-The Vite dev server starts at `http://localhost:5173`.
+Starts at `http://localhost:5173`.
 
-### Production build (local preview)
+### Lint & Production Build
 
 ```bash
+npm run lint
 npm run build
 npm run preview
 ```
 
-### Run with Docker
-
-The Dockerfile builds the app with Node 20-alpine and serves the compiled output via Nginx on alpine. This is what's used in production.
+### Docker Deployment
 
 ```bash
 docker compose up --build
 ```
 
-The site will be available at `http://localhost:50020`.
+Available at `http://localhost:50020`.
 
-The nginx config handles three things: SPA client-side routing (`try_files` fallback to `index.html`), gzip compression, and a one-year immutable cache header on JS/CSS/image assets.
+## Adding Content
 
----
-
-## Usage
-
-| Page | What it does |
-|---|---|
-| **Home** | Hero section and bento grid — the main landing view |
-| **Blog** | Lists all published posts from `src/data/` |
-| **Post View** | Renders a single post with the custom Markdown renderer |
-
-**Command Palette** (`Ctrl/Cmd + K`) — quick navigation overlay, accessible from anywhere on the site.
-
-**Theme toggle** — switches between dark and light mode; the choice persists across navigation within the session.
+- **New Project:** Append an entry matching the documented template in `src/data/projectsData.js`.
+- **New Post:** Append an entry to `blogPosts` in `src/data/postsData.js`. Supports standard GFM Markdown, fenced code blocks with syntax highlighting, and theme-aware images (`![alt](theme:https://dark-url|https://light-url)`).
 
 ---
 
 <div align="center">
 
-[🌐 Website](https://v1ggs.lol) · [𝕏 Twitter](https://x.com/v1ggs_) · [💬 Discord](https://discord.com/users/866585839407202305)
-
-<br/>
-
-Made with ☕ by <a href="https://v1ggs.lol">v1ggs</a>
+[Website](https://v1ggs.lol) · [GitHub](https://github.com/v1ggs-dev) · [X / Twitter](https://x.com/v1ggs_) · [Discord](https://discord.com/users/866585839407202305)
 
 </div>

@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
   v1ggs-portfolio:
     build:

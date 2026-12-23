@@ -1,41 +1,30 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import Layout from '../components/Layout';
 import Hero from '../components/Hero';
+import Projects from '../components/Projects';
 import Experience from '../components/Experience';
 import PostsTile from '../components/PostsTile';
 import Contact from '../components/Contact';
-import { BentoGrid } from '../components/BentoGrid';
-import { motion } from 'framer-motion';
+import { useDocumentMeta } from '../lib/useDocumentMeta';
 
-const pageVariants = {
-    initial: { opacity: 0, y: 20 },
-    animate: { opacity: 1, y: 0 },
-    exit: { opacity: 0, y: -20 },
-    transition: { duration: 0.5, ease: "easeInOut" }
-};
+export default function Home({ onOpenCommand }) {
+  useDocumentMeta({});
 
-export default function Home() {
-    return (
-        <Layout>
-            <motion.div
-                initial="initial"
-                animate="animate"
-                exit="exit"
-                variants={pageVariants}
-            >
-                <BentoGrid>
-                    {/* Row 1: Unified Hero (3) */}
-                    <Hero />
-
-                    {/* Row 2: Experience (2) + Posts (1) */}
-                    <Experience />
-                    <PostsTile />
-
-                    {/* Row 3: Contact (3) */}
-                    <Contact />
-
-                </BentoGrid>
-            </motion.div>
-        </Layout>
-    );
+  return (
+    <Layout onOpenCommand={onOpenCommand}>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.25 }}
+      >
+        <Hero onOpenCommand={onOpenCommand} />
+        <Projects />
+        <Experience />
+        <PostsTile />
+        <Contact />
+      </motion.div>
+    </Layout>
+  );
 }

@@ -3,16 +3,32 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/jpg" href="/assets/avatar.jpg" />
+  <link rel="icon" type="image/jpeg" href="/assets/avatar.jpg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+  <!-- Synchronous theme init to prevent FOUC -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var theme = (stored === 'light' || stored === 'dark') ? stored : (prefersLight ? 'light' : 'dark');
+        document.documentElement.classList.add(theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b0d11' : '#f5f3ee');
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
   <!-- Primary SEO Meta Tags -->
-  <title>v1ggs | Developer & Gaming Community Builder</title>
-  <meta name="title" content="v1ggs | Developer & Gaming Community Builder" />
+  <title>v1ggs — Vignesh Bordikar | Engineering & Gaming Communities</title>
+  <meta name="title" content="v1ggs — Vignesh Bordikar | Engineering & Gaming Communities" />
   <meta name="description"
-    content="v1ggs is an Electronics and Computer Engineering student passionate about technology, gaming, and community building. Explore my portfolio showcasing esports experience with Riot Games, Global Esports, and more." />
+    content="Portfolio of Vignesh Bordikar (v1ggs), an Electronics and Computer Engineering student building software, self-hosted infrastructure, and large-scale gaming communities with Riot Games, Asterisk, Valcord, and Global Esports." />
   <meta name="keywords"
-    content="v1ggs, Vignesh Bordikar, developer, portfolio, gaming, esports, community manager, electronics engineering, VALORANT, Riot Games, Global Esports" />
+    content="v1ggs, Vignesh Bordikar, software engineer, developer portfolio, electronics engineering, Hextech File Hosting, Go, React, Docker, VALORANT, Riot Games, Global Esports" />
   <meta name="author" content="Vignesh Bordikar" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://v1ggs.lol/" />
@@ -20,27 +36,27 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://v1ggs.lol/" />
-  <meta property="og:title" content="v1ggs | Developer & Gaming Community Builder" />
+  <meta property="og:title" content="v1ggs — Vignesh Bordikar | Engineering & Gaming Communities" />
   <meta property="og:description"
-    content="Electronics & Computer Engineering student passionate about technology, gaming, and community building." />
+    content="Electronics & Computer Engineering student building software, self-hosted infrastructure, and large-scale gaming communities." />
   <meta property="og:image" content="https://v1ggs.lol/assets/avatar.jpg" />
-  <meta property="og:site_name" content="v1ggs Portfolio" />
+  <meta property="og:site_name" content="v1ggs.lol" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@v1ggs_" />
   <meta name="twitter:creator" content="@v1ggs_" />
   <meta name="twitter:url" content="https://v1ggs.lol/" />
-  <meta name="twitter:title" content="v1ggs | Developer & Gaming Community Builder" />
+  <meta name="twitter:title" content="v1ggs — Vignesh Bordikar | Engineering & Gaming Communities" />
   <meta name="twitter:description"
-    content="Electronics & Computer Engineering student passionate about technology, gaming, and community building." />
+    content="Electronics & Computer Engineering student building software, self-hosted infrastructure, and large-scale gaming communities." />
   <meta name="twitter:image" content="https://v1ggs.lol/assets/avatar.jpg" />
 
   <!-- Theme Color -->
-  <meta name="theme-color" content="#0f0518" />
-  <meta name="msapplication-TileColor" content="#0f0518" />
+  <meta name="theme-color" content="#0b0d11" />
+  <meta name="msapplication-TileColor" content="#0b0d11" />
 
-  <!-- JSON-LD Structured Data - Hidden from users, visible to search engines -->
+  <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -57,18 +73,21 @@
         }
       ],
       "sameAs": [
+        "https://github.com/v1ggs-dev",
         "https://x.com/v1ggs_",
         "https://discord.com/users/866585839407202305"
       ],
-      "knowsAbout": ["Gaming", "Esports", "Community Management", "Web Development", "Electronics Engineering"]
+      "knowsAbout": ["Software Engineering", "Self-Hosted Infrastructure", "Go", "React", "Docker", "Gaming", "Esports", "Community Management", "Electronics Engineering"]
     }
-    </script>
+  </script>
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
-    rel="stylesheet">
+  <!-- Fonts: Archivo (variable width+weight display), Schibsted Grotesk (UI/body), JetBrains Mono (data/code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62.5..125,400..900;1,62.5..125,400..900&family=JetBrains+Mono:wght@400;500;600&family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&display=swap"
+    rel="stylesheet"
+  />
 </head>
 
 <body>

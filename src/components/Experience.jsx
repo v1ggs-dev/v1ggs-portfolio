@@ -1,104 +1,128 @@
-import React from 'react';
-import { BentoCard } from './BentoGrid';
-import { Briefcase } from 'lucide-react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-
-// Import assets
 import asteriskLogo from '../assets/asterisk.jpg';
 import globalLogo from '../assets/global-esports.png';
+import { cn } from '../lib/utils';
 
-const positions = [
-    {
-        company: "Riot Games South Asia",
-        role: "Community Administrator",
-        period: "VALORANT & League of Legends",
-        logo: "https://cdn.simpleicons.org/riotgames/black",
-        bg: "bg-white"
-    },
-    {
-        company: "Asterisk",
-        role: "Community Manager",
-        logo: asteriskLogo,
-        period: "Operations",
-        bg: "bg-white"
-    },
-    {
-        company: "VALORANT",
-        role: "Community Moderator",
-        period: "Valcord",
-        logo: "https://cdn.simpleicons.org/discord/black",
-        bg: "bg-white"
-    },
-    {
-        company: "Global Esports",
-        role: "Moderator & Broadcast",
-        period: "Broadcast",
-        logo: globalLogo,
-        bg: "bg-white"
-    }
+const POSITIONS = [
+  {
+    id: 'riot',
+    company: 'Riot Games South Asia',
+    role: 'Community Administrator',
+    context: 'VALORANT & League of Legends',
+    logo: 'https://cdn.simpleicons.org/riotgames/000000',
+    logoBg: 'bg-white',
+    initials: 'RG',
+  },
+  {
+    id: 'asterisk',
+    company: 'Asterisk',
+    role: 'Community Manager',
+    context: 'Operations',
+    logo: asteriskLogo,
+    logoBg: 'bg-white',
+    initials: 'AS',
+  },
+  {
+    id: 'valcord',
+    company: 'VALORANT',
+    role: 'Community Moderator',
+    context: 'Valcord',
+    logo: 'https://cdn.simpleicons.org/discord/000000',
+    logoBg: 'bg-white',
+    initials: 'VL',
+  },
+  {
+    id: 'ge',
+    company: 'Global Esports',
+    role: 'Moderator & Broadcast',
+    context: 'Broadcast',
+    logo: globalLogo,
+    logoBg: 'bg-white',
+    initials: 'GE',
+  },
 ];
 
-const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-        opacity: 1,
-        transition: {
-            staggerChildren: 0.1,
-            delayChildren: 0.4
-        }
-    }
-};
+function OrgMark({ job }) {
+  const [imgError, setImgError] = useState(false);
 
-const itemVariants = {
-    hidden: { opacity: 0, scale: 0.98, filter: 'blur(2px)' },
-    show: {
-        opacity: 1,
-        scale: 1,
-        filter: 'blur(0px)',
-        transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1.0] }
-    }
-};
+  return (
+    <div
+      className={cn(
+        'w-12 h-12 shrink-0 flex items-center justify-center border border-[var(--border-subtle)] overflow-hidden p-2',
+        imgError ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)]' : job.logoBg
+      )}
+    >
+      {imgError ? (
+        <span className="font-mono text-xs font-semibold">{job.initials}</span>
+      ) : (
+        <img
+          src={job.logo}
+          alt={`${job.company} logo`}
+          loading="lazy"
+          onError={() => setImgError(true)}
+          className="w-full h-full object-contain"
+        />
+      )}
+    </div>
+  );
+}
 
 export default function Experience() {
-    return (
-        <BentoCard colSpan={2} rowSpan={1} className="relative overflow-hidden p-6">
-            {/* Standardized Header */}
-            <div className="flex items-center gap-3 mb-5">
-                <div className="p-2 rounded-xl bg-[var(--accent-glow)]/10 text-[var(--accent-glow)]">
-                    <Briefcase size={20} />
-                </div>
-                <h2 className="text-xl font-bold text-[var(--text-primary)]">Experience</h2>
-            </div>
-
-            <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true }}
-                className="grid grid-cols-1 md:grid-cols-2 gap-3"
+  return (
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="border-b border-[var(--border-subtle)] scroll-mt-16"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <div className="lg:col-span-4 space-y-4">
+            <h2
+              id="experience-heading"
+              className="font-display font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-[var(--text-primary)]"
             >
-                {positions.map((job, i) => (
-                    <motion.div
-                        key={i}
-                        variants={itemVariants}
-                        className="group flex items-start gap-3 p-4 rounded-xl bg-[var(--glass-highlight)] border border-[var(--glass-border)] hover:bg-[var(--glass-border)] transition-all hover:translate-y-[-2px] duration-300"
-                    >
-                        {/* Logo Container */}
-                        <div className={`p-2.5 rounded-lg ${job.bg} shrink-0 shadow-sm overflow-hidden`}>
-                            <img src={job.logo} alt={job.company} className="w-6 h-6 object-contain" />
-                        </div>
+              Experience
+            </h2>
+            <p className="text-base text-[var(--text-secondary)] max-w-[36ch]">
+              Community administration, operations, and broadcast support across high-volume gaming and esports ecosystems.
+            </p>
+          </div>
 
-                        {/* Content */}
-                        <div className="flex-1 min-w-0">
-                            <h3 className="text-base font-bold text-[var(--text-primary)] truncate leading-tight">{job.company}</h3>
-                            <p className="text-sm text-[var(--text-secondary)] font-medium truncate mb-1.5">{job.role}</p>
-                            <div className="inline-block px-2 py-0.5 rounded bg-[var(--bg-primary)]/30 border border-[var(--glass-border)]">
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-tertiary)]">{job.period}</span>
-                            </div>
-                        </div>
-                    </motion.div>
-                ))}
-            </motion.div>
-        </BentoCard>
-    );
+          <div className="lg:col-span-8 border-t border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
+            {POSITIONS.map((job, index) => (
+              <motion.article
+                key={job.id}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{
+                  duration: 0.36,
+                  delay: index * 0.05,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group py-6 sm:py-7 px-3 -mx-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[var(--bg-surface)] transition-colors duration-200"
+              >
+                <div className="flex items-center gap-4 min-w-0">
+                  <OrgMark job={job} />
+                  <div className="min-w-0">
+                    <h3 className="font-display font-bold text-lg sm:text-xl text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors truncate">
+                      {job.company}
+                    </h3>
+                    <p className="text-sm sm:text-base text-[var(--text-secondary)] truncate">
+                      {job.role}
+                    </p>
+                  </div>
+                </div>
+
+                <span className="self-start sm:self-center shrink-0 px-3 py-1 font-mono text-xs text-[var(--text-secondary)] bg-[var(--bg-surface)] group-hover:bg-[var(--bg-elevated)] border border-[var(--border-subtle)] transition-colors">
+                  {job.context}
+                </span>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
