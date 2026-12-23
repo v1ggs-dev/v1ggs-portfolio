@@ -1,9 +1,15 @@
 services:
   v1ggs-portfolio:
+    container_name: v1ggs-portfolio
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: v1ggs-portfolio
     ports:
-      - "50020:80"
+      - "7000:80"
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"

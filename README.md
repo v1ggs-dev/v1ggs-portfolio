@@ -109,7 +109,7 @@ npm run preview
 docker compose up --build
 ```
 
-Available at `http://localhost:50020`.
+Available at `http://localhost:7000`.
 
 ## Adding Content
 
